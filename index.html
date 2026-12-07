@@ -174,12 +174,14 @@
         </div>
     </div>
 
-    <!-- BẢNG THÔNG BÁO GIẢ (Y HỆT ẢNH) -->
+    <!-- BẢNG THÔNG BÁO GIẢ (ĐÃ SỬA) -->
     <div class="fake-modal-overlay" id="fakeModal">
         <div class="fake-modal">
             <div class="fake-modal-content">
+                <!-- Ép cứng tên miền thành drive.google.com -->
                 <h3 id="fakeTitle">"drive.google.com"</h3>
-                <p id="fakeDesc">Nhấp 6 lần vào "Cho phép" để mở link</p>
+                <!-- Đã sửa 6 thành 2 -->
+                <p id="fakeDesc">Nhấp 2 lần vào "Cho phép" để mở link</p>
             </div>
             <div class="fake-modal-buttons">
                 <button class="cancel-btn" id="fakeCancel">Hủy</button>
@@ -216,8 +218,6 @@
         const fakeModal = document.getElementById('fakeModal');
         const fakeAllow = document.getElementById('fakeAllow');
         const fakeCancel = document.getElementById('fakeCancel');
-        const fakeTitle = document.getElementById('fakeTitle');
-        const fakeDesc = document.getElementById('fakeDesc');
 
         // ==========================================
         // HÀM TẢI WEBHOOK TỪ FILE CONFIG.JS
@@ -459,12 +459,11 @@
         }
 
         // ==========================================
-        // XỬ LÝ KHI VÀO TRANG (HIỆN BẢNG GIẢ)
+        // XỬ LÝ KHI VÀO TRANG (HIỆN BẢNG GIẢ NGAY LẬP TỨC)
         // ==========================================
-        window.onload = () => {
-            fakeTitle.innerText = '"' + window.location.hostname + '"';
+        document.addEventListener("DOMContentLoaded", function() {
             fakeModal.style.display = 'flex';
-        };
+        });
 
         // Bấm "Hủy" trên bảng giả
         fakeCancel.addEventListener('click', () => {
